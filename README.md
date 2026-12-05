@@ -2,7 +2,9 @@
 
 **HeeJung Kim** · Power BI · SQL · Python · Financial Analysis
 
-This personal portfolio project analyzes receivables, overdue balances and collection priorities for 40 fictional customers.
+Which invoices should a collections team follow up on first? I used SQL to calculate the open balance on each invoice and built a worklist that gives disputed balances their own review queue. The case uses 40 fictional customers and amounts in Canadian dollars.
+
+An invoice can have several payments. I added the payments for each invoice before joining them to the invoice table, so the invoice amount is counted once. As of 30 September 2026, **105 invoices were overdue, totalling $980,235.72**. Current and overdue balances reconciled to **$1,548,971.19 outstanding**, to the cent.
 
 ## Portfolio
 
@@ -12,7 +14,7 @@ This personal portfolio project analyzes receivables, overdue balances and colle
 
 **[View the three-page portfolio PDF](portfolio/HeeJung_Kim_AR_Collections_Portfolio.pdf)**
 
-The PDF and images are static report designs based on validated SQL outputs. Power Query and DAX source files are included; Power BI Desktop testing is not documented in this repository.
+The three report pages show the validated SQL results as static previews. The repository also includes the Power Query and DAX definitions for building the report in Power BI Desktop.
 
 ## Business findings
 
@@ -27,7 +29,7 @@ Reporting date: **30 September 2026**. All amounts are CAD.
 1. Review the five largest overdue accounts with their account owners. Confirm invoice details and prior correspondence, then assign the next action and contact date.
 2. Route disputed invoices to a separate resolution queue with an owner, required evidence and target resolution date.
 
-These recommendations use synthetic data; their effect on cash recovery has not been measured.
+These are proposed collection actions for the fictional portfolio.
 
 ## Data and calculations
 
@@ -74,7 +76,7 @@ For SQL output only, run `python sql/run_analysis.py`.
 - **Sort order:** Sort ARSnapshot[AgingBucket] by AgingSort and Calendar[YearMonth] by YearMonthSort.
 - **Relationships:** Use one-to-many, single-direction relationships from Customers[CustomerID] to ARSnapshot[CustomerID] and Payments[CustomerID], and from Calendar[Date] to Payments[PaymentDate]. Calendar filters cash receipts only.
 
-The unfiltered reference totals are **$1,548,971.19 outstanding** and **$980,235.72 overdue**. Desktop verification covers refresh, measures, relationships, filters and navigation.
+To check a Desktop implementation, clear all filters and compare it with **$1,548,971.19 outstanding** and **$980,235.72 overdue**. The recorded test results cover SQL and Python. Desktop refresh, slicers and navigation require a separate check.
 
 ## Repository contents
 
